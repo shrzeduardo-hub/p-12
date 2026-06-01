@@ -94,7 +94,7 @@
                 <div class="row">
                     <div class="col-md-4 text-center" style="padding: 20px;">
                         <i class="fas fa-newspaper" style="font-size: 3rem; color: #667eea;"></i>
-                        <h2 style="font-size: 2.5rem; color: #667eea; font-weight: bold;">{{ \App\Models\Article::where('is_published', true)->count() }}</h2>
+                        <h2 style="font-size: 2.5rem; color: #667eea; font-weight: bold;">{{ \App\Models\Article::count() }}</h2>
                         <p>Berita Dipublikasikan</p>
                     </div>
                     <div class="col-md-4 text-center" style="padding: 20px;">
@@ -116,8 +116,7 @@
                 <h2 class="mb-4">Berita Terbaru</h2>
                 <div class="row">
                     @php
-                        $latestArticles = \App\Models\Article::where('is_published', true)
-                            ->orderBy('published_at', 'desc')
+                        $latestArticles = \App\Models\Article::orderBy('created_at', 'desc')
                             ->limit(6)
                             ->get();
                     @endphp

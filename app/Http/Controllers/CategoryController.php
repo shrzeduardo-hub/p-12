@@ -4,82 +4,67 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        $categories = Category::withCount('articles')->paginate(15);
-        return view('categories.index', compact('categories'));
+        $categories = Category::all();
+        return view('admin.categories.index', compact('categories'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        return view('categories.create');
+        return view('admin.categories.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255|unique:categories',
-            'description' => 'nullable|string',
+        $request->validate([
+            'name' => 'required|string|max:255|unique:categories,name',
+        ], [
+            'name.required' => 'Nama kategori wajib diisi.',
+            'name.unique' => 'Nama kategori sudah terdaftar.',
         ]);
 
-        $validated['slug'] = \Str::slug($request->name);
+        Category::create([
+            'name' => $request->name,
+            'slug' => Str::slug($request->name),
+        ]);
 
-        Category::create($validated);
-
-        return redirect()->route('categories.index')->with('success', 'Kategori berhasil dibuat!');
+        return redirect()->route('categories.index')->with('success', 'Kategori berhasil ditambahkan!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Category $category)
-    {
-        $articles = $category->articles()->where('is_published', true)->paginate(10);
-        return view('categories.show', compact('category', 'articles'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Category $category)
     {
-        return view('categories.edit', compact('category'));
+        return view('admin.categories.edit', compact('category'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Category $category)
     {
-        $validated = $request->validate([
+        $request->validate([
             'name' => 'required|string|max:255|unique:categories,name,' . $category->id,
-            'description' => 'nullable|string',
+        ], [
+            'name.required' => 'Nama kategori wajib diisi.',
+            'name.unique' => 'Nama kategori sudah terdaftar.',
         ]);
 
-        $validated['slug'] = \Str::slug($request->name);
+        $category->update([
+            'name' => $request->name,
+            'slug' => Str::slug($request->name),
+        ]);
 
-        $category->update($validated);
-
-        return redirect()->route('categories.show', $category)->with('success', 'Kategori berhasil diperbarui!');
+        return redirect()->route('categories.index')->with('success', 'Kategori berhasil diperbarui!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Category $category)
     {
+        // Pastikan tidak ada artikel terikat
+        if ($category->articles()->count() > 0) {
+            return redirect()->route('categories.index')->with('error', 'Kategori tidak bisa dihapus karena memiliki artikel!');
+        }
+
         $category->delete();
         return redirect()->route('categories.index')->with('success', 'Kategori berhasil dihapus!');
     }

@@ -3,21 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Category extends Model
 {
-    use HasFactory;
+    protected $fillable = ['name', 'slug'];
 
-    protected $fillable = [
-        'name',
-        'slug',
-        'description'
-    ];
-
+    // Relasi One-to-Many ke model Article
     public function articles()
     {
         return $this->hasMany(Article::class);
     }
 }
-

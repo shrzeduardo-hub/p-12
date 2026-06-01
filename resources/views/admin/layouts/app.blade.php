@@ -69,7 +69,8 @@
                 <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Management:</h6>
-                        <a class="collapse-item" href="#">Article Management</a>
+                        <a class="collapse-item" href="{{ route('articles.index') }}">Semua Berita</a>
+                        <a class="collapse-item" href="{{ route('articles.create') }}">Tambah Berita</a>
                         <a class="collapse-item" href="#">User Management</a>
                     </div>
                 </div>
@@ -122,23 +123,23 @@
                 </div>
             </li>
 
+            <!-- Nav Item - Pengguna -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('users.index') }}">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Pengguna</span></a>
+            </li>
+
             <!-- Nav Item - Articles -->
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                 <a class="nav-link" href="{{ route('articles.index') }}">
                     <i class="fas fa-fw fa-newspaper"></i>
                     <span>Articles</span></a>
             </li>
 
-            <!-- Nav Item - Users -->
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <i class="fas fa-fw fa-users"></i>
-                    <span>Users</span></a>
-            </li>
-
             <!-- Nav Item - Categories -->
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="{{ route('categories.index') }}">
                     <i class="fas fa-fw fa-list"></i>
                     <span>Categories</span></a>
             </li>

@@ -1,32 +1,50 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CategoryController;
 
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+*/
+
+// Halaman utama
 Route::get('/', function () {
     return view('welcome');
 });
 
+// Authentication Routes
 Auth::routes();
 
-// Public routes
+// Public Routes
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/articles/{slug}', [ArticleController::class, 'show'])->name('articles.show');
 Route::get('/category/{slug}', [ArticleController::class, 'category'])->name('articles.category');
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+// Home
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-// Route Group Middleware Auth untuk bagian backend Admin
+// Admin Routes (harus login)
 Route::middleware(['auth'])->prefix('admin')->group(function () {
 
-    Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('admin.dashboard');
+    // Dashboard
+    Route::get('/dashboard', [HomeController::class, 'index'])
+        ->name('admin.dashboard');
 
-    // Article management
-    Route::resource('articles', ArticleController::class)->except('show');
+    // CRUD User
+    Route::resource('users', UserController::class);
 
-    // Category management
-    Route::resource('categories', CategoryController::class)->except('show');
+    // CRUD Category
+    Route::resource('categories', CategoryController::class)
+        ->except('show');
 
+    // CRUD Article
+    Route::resource('articles', ArticleController::class)
+        ->except('show');
 });
