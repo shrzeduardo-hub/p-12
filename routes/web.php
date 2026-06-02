@@ -6,6 +6,8 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\TagController;
+use App\Http\Controllers\ProfileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -47,4 +49,14 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     // CRUD Article
     Route::resource('articles', ArticleController::class)
         ->except('show');
+
+    // CRUD Tag
+    Route::resource('tags', TagController::class)
+        ->except('show');
+    
+    Route::get('/profile', [ProfileController::class, 'edit'])
+    ->name('profile.edit');
+
+    Route::post('/profile', [ProfileController::class, 'update'])
+    ->name('profile.update');    
 });
